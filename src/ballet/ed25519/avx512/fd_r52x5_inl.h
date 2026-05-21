@@ -46,7 +46,8 @@ FD_PROTOTYPES_BEGIN
     Q##4 = wl( (long)(x)[4], (long)(y)[4], (long)(z)[4], (long)(t)[4] ); \
   } while(0)
 
-/* Unpack lane-wise r52x5 form into four scalar field elements. */
+/* Unpack lane-wise r52x5 form into four scalar field elements.
+   Zeros el[5..7] for each output to maintain the wwl_t invariant. */
 #define FD_R52X5_QUAD_UNPACK( x, y, z, t, Q ) do { \
     wl_t _r0 = Q##0;                               \
     wl_t _r1 = Q##1;                               \
@@ -59,24 +60,28 @@ FD_PROTOTYPES_BEGIN
     (x)[2] = (ulong)wl_extract( _r2, 0 );          \
     (x)[3] = (ulong)wl_extract( _r3, 0 );          \
     (x)[4] = (ulong)wl_extract( _r4, 0 );          \
+    (x)[5] = 0UL; (x)[6] = 0UL; (x)[7] = 0UL;     \
                                                    \
     (y)[0] = (ulong)wl_extract( _r0, 1 );          \
     (y)[1] = (ulong)wl_extract( _r1, 1 );          \
     (y)[2] = (ulong)wl_extract( _r2, 1 );          \
     (y)[3] = (ulong)wl_extract( _r3, 1 );          \
     (y)[4] = (ulong)wl_extract( _r4, 1 );          \
+    (y)[5] = 0UL; (y)[6] = 0UL; (y)[7] = 0UL;     \
                                                    \
     (z)[0] = (ulong)wl_extract( _r0, 2 );          \
     (z)[1] = (ulong)wl_extract( _r1, 2 );          \
     (z)[2] = (ulong)wl_extract( _r2, 2 );          \
     (z)[3] = (ulong)wl_extract( _r3, 2 );          \
     (z)[4] = (ulong)wl_extract( _r4, 2 );          \
+    (z)[5] = 0UL; (z)[6] = 0UL; (z)[7] = 0UL;     \
                                                    \
     (t)[0] = (ulong)wl_extract( _r0, 3 );          \
     (t)[1] = (ulong)wl_extract( _r1, 3 );          \
     (t)[2] = (ulong)wl_extract( _r2, 3 );          \
     (t)[3] = (ulong)wl_extract( _r3, 3 );          \
     (t)[4] = (ulong)wl_extract( _r4, 3 );          \
+    (t)[5] = 0UL; (t)[6] = 0UL; (t)[7] = 0UL;     \
   } while(0)
 
 /* Lane permutation: D = [ S(imm0), S(imm1), S(imm2), S(imm3) ]

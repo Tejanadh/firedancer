@@ -5,12 +5,14 @@ static void
 fd_f25519_rand_canonical( fd_f25519_t * x,
                           fd_rng_t *    rng ) {
   for( ulong i=0UL; i<5UL; i++ ) x->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
+  x->el[5] = 0UL; x->el[6] = 0UL; x->el[7] = 0UL;
 }
 
 static void
 fd_f25519_rand_loose( fd_f25519_t * x,
                       fd_rng_t *    rng ) {
   for( ulong i=0UL; i<5UL; i++ ) x->el[i] = fd_rng_ulong( rng ) & ((1UL<<54)-1UL);
+  x->el[5] = 0UL; x->el[6] = 0UL; x->el[7] = 0UL;
 }
 
 static void
@@ -36,6 +38,9 @@ fd_f25519_mul_const_ref( fd_f25519_t *       r,
   k->el[2] = 0UL;
   k->el[3] = 0UL;
   k->el[4] = 0UL;
+  k->el[5] = 0UL;
+  k->el[6] = 0UL;
+  k->el[7] = 0UL;
   fd_f25519_mul( r, x, k );
 }
 
@@ -199,16 +204,10 @@ main( int     argc,
   do {
     fd_f25519_t x0[1], x1[1], x2[1], x3[1];
     fd_f25519_t y0[1], y1[1], y2[1], y3[1];
-    for( ulong i=0UL; i<5UL; i++ ) {
-      x0->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-      x1->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-      x2->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-      x3->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-      y0->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-      y1->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-      y2->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-      y3->el[i] = fd_rng_ulong( rng ) & FD_F25519_LIMB_MASK;
-    }
+    fd_f25519_rand_canonical( x0, rng ); fd_f25519_rand_canonical( x1, rng );
+    fd_f25519_rand_canonical( x2, rng ); fd_f25519_rand_canonical( x3, rng );
+    fd_f25519_rand_canonical( y0, rng ); fd_f25519_rand_canonical( y1, rng );
+    fd_f25519_rand_canonical( y2, rng ); fd_f25519_rand_canonical( y3, rng );
 
 #   define BENCH(op) do {                                                     \
       for( ulong rem=warm_max; rem; rem-- ) op;                               \

@@ -152,13 +152,14 @@ fd_f25519_is_nonzero( fd_f25519_t const * a ) {
 }
 
 /* fd_f25519_sgn returns the sign of a (lsb). */
+#ifndef FD_F25519_HAS_ARCH_SGN
 FD_25519_INLINE int
 fd_f25519_sgn( fd_f25519_t const * a ) {
-  //TODO: make it faster (unless inlining already optimizes out unnecessary code)
   uchar buf[32];
   fd_f25519_tobytes( buf, a );
   return buf[0] & 1;
 }
+#endif
 
 /* fd_f25519_abs sets r = |a|. */
 FD_25519_INLINE fd_f25519_t *
