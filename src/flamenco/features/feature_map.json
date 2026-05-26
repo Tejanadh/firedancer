@@ -254,7 +254,7 @@
   {"name":"increase_cpi_account_info_limit","pubkey":"H6iVbVaDZgDphcPbcZwc5LoznMPWQfnJ1AM7L1xzqvt5","hardcode_for_fuzzing":1},
   {"name":"deprecate_rent_exemption_threshold","pubkey":"rent6iVy6PDoViPBeJ6k5EJQrkj62h7DPyLbWGHwjrC"},
   {"name":"static_instruction_limit","pubkey":"64ixypL1HPu8WtJhNSMb9mSgfFaJvsANuRkTbHyuLfnx","cleaned_up":1,"hardcode_for_fuzzing":1},
-  {"name":"vote_state_v4","pubkey":"Gx4XFcrVMt4HUvPzTpTSVkdDVgcDSjKhDN1RqRS6KDuZ","hardcode_for_fuzzing":1},
+  {"name":"vote_state_v4","pubkey":"Gx4XFcrVMt4HUvPzTpTSVkdDVgcDSjKhDN1RqRS6KDuZ","cleaned_up":1,"hardcode_for_fuzzing":1},
   {"name":"alt_bn128_little_endian","pubkey":"bn2oPgpkzQPT3tohMaAsMVGjhDmmDa4jCaVPqCFmtxM","hardcode_for_fuzzing":1},
   {"name":"enable_bls12_381_syscall","pubkey":"b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ","hardcode_for_fuzzing":1},
   {"name":"enable_alt_bn128_g2_syscalls","pubkey":"bn1hKNURMGQaQoEVxahcEAcqiX3NwRs6hgKKNSLeKxH","hardcode_for_fuzzing":1},
