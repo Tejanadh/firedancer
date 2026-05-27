@@ -15,7 +15,7 @@ jobs:
 
       - name: Setup Python environment
         run: |
-          python -m venv venv && venv/bin/pip install edn_format
+          python -m venv venv
 
       - name: Check generated seccomp files
         run: |
