@@ -86,11 +86,11 @@ static void populate_sock_filter_policy_pidns( ulong out_cnt, struct sock_filter
 //  check_poll:
     /* arg 2 high 32 bits */
     BPF_STMT( BPF_LD | BPF_W | BPF_ABS, FD_SECCOMP_ARG_HI_OFFSET(2)),
-    BPF_JUMP( BPF_JMP | BPF_JEQ | BPF_K, FD_SECCOMP_ARG_HI((uint)-1), /* arg_hi_eq_4 */ 0, /* poll_KILL */ 2 ),
+    BPF_JUMP( BPF_JMP | BPF_JEQ | BPF_K, FD_SECCOMP_ARG_HI((int)-1), /* arg_hi_eq_4 */ 0, /* poll_KILL */ 2 ),
 //  arg_hi_eq_4:
     /* arg 2 low 32 bits */
     BPF_STMT( BPF_LD | BPF_W | BPF_ABS, FD_SECCOMP_ARG_LO_OFFSET(2)),
-    BPF_JUMP( BPF_JMP | BPF_JEQ | BPF_K, FD_SECCOMP_ARG_LO((uint)-1), /* poll_ALLOW */ 1, /* poll_KILL */ 0 ),
+    BPF_JUMP( BPF_JMP | BPF_JEQ | BPF_K, FD_SECCOMP_ARG_LO((int)-1), /* poll_ALLOW */ 1, /* poll_KILL */ 0 ),
 //  poll_KILL:
     BPF_STMT( BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS ),
 //  poll_ALLOW:
