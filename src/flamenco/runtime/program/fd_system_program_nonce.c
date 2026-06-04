@@ -844,8 +844,7 @@ fd_check_transaction_age( fd_bank_t *         bank,
   if( FD_UNLIKELY( !fd_runtime_account_is_writable_idx( txn_in, txn_out, nonce_idx ) ) ) {
     return FD_RUNTIME_TXN_ERR_BLOCKHASH_FAIL_ADVANCE_NONCE_INSTR;
   }
-  if( FD_UNLIKELY( FD_FEATURE_ACTIVE_BANK( bank, require_static_nonce_account ) &&
-                   nonce_idx>=TXN( txn_in->txn )->acct_addr_cnt ) ) {
+  if( nonce_idx>=TXN( txn_in->txn )->acct_addr_cnt ) {
     return FD_RUNTIME_TXN_ERR_BLOCKHASH_FAIL_ADVANCE_NONCE_INSTR;
   }
 
