@@ -65,7 +65,6 @@ release_evicted_chain( fd_reasm_t *     reasm,
 static void
 capture_completed_fec( fd_spad_t *                spad,
                        fd_fec_set_t const *       set,
-                       uchar const *              mr,
                        fd_shred_completed_fec_t * out ) {
   fd_memset( out, 0, sizeof(fd_shred_completed_fec_t) );
 
@@ -93,7 +92,11 @@ capture_completed_fec( fd_spad_t *                spad,
   fd_shred_t const * last = fd_shred_parse( set->data_shreds[ data_cnt-1U ].b, FD_SHRED_MAX_SZ );
   FD_TEST( last );
 
-  memcpy( out->mr.hash, mr, sizeof(out->mr.hash) );
+  /* Derive the FEC set's merkle root from a shred's inclusion proof. */
+  uchar bmtree_mem[ FD_BMTREE_COMMIT_FOOTPRINT( FD_SHRED_MERKLE_LAYER_CNT ) ] __attribute__((aligned(FD_BMTREE_COMMIT_ALIGN)));
+  fd_bmtree_node_t root[1];
+  FD_TEST( fd_shred_merkle_root( base_data, bmtree_mem, root ) );
+  memcpy( out->mr.hash, root->hash, sizeof(out->mr.hash) );
   out->slot              = base_data->slot;
   out->fec_set_idx       = base_data->fec_set_idx;
   out->parent_off        = base_data->data.parent_off;
@@ -225,8 +228,7 @@ fd_solfuzz_pb_shred_run( fd_solfuzz_runner_t * runner,
      completes. */
   fd_pubkey_t dummy_leader_pubkey = {0};
   for( ulong i=0UL; i<shred_cnt; i++ ) {
-    fd_exec_test_shred_entry_t const * entry = &input->shreds[ i ];
-    pb_bytes_array_t const *           shred_msg = entry->payload;
+    pb_bytes_array_t const * shred_msg = input->shreds[ i ];
     FD_TEST( shred_msg );
     FD_TEST( shred_msg->size>=FD_SHRED_MIN_SZ && shred_msg->size<=FD_SHRED_MAX_SZ );
 
@@ -267,10 +269,10 @@ fd_solfuzz_pb_shred_run( fd_solfuzz_runner_t * runner,
        on completion count, so overflow here is a harness sizing bug. */
     FD_TEST( completed_cnt<max_fec_results );
 
-    /* Construct the completed FEC set record.  The merkle root is
-       provided by the input. */
+    /* Construct the completed FEC set record.  The merkle root is derived
+       from the shred's inclusion proof inside capture_completed_fec. */
     fd_shred_completed_fec_t * rec = &completed[ completed_cnt ];
-    capture_completed_fec( runner->spad, out_fec_set, entry->fec_merkle_root, rec );
+    capture_completed_fec( runner->spad, out_fec_set, rec );
 
     /* Lazily init reasm off the first completed FEC to determine the
        root block id and initialize with the root slot. */

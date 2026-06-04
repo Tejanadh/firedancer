@@ -9,9 +9,6 @@
 PB_BIND(FD_EXEC_TEST_SHRED_FEATURES, fd_exec_test_shred_features_t, AUTO)
 
 
-PB_BIND(FD_EXEC_TEST_SHRED_ENTRY, fd_exec_test_shred_entry_t, AUTO)
-
-
 PB_BIND(FD_EXEC_TEST_SHRED_PARSE_CONTEXT, fd_exec_test_shred_parse_context_t, AUTO)
 
 

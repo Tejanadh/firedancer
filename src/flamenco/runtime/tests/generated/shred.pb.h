@@ -25,21 +25,14 @@ typedef struct fd_exec_test_shred_features {
     bool discard_unexpected_data_complete_shreds;
 } fd_exec_test_shred_features_t;
 
-typedef struct fd_exec_test_shred_entry {
-    /* Raw bytes for each shred */
-    pb_bytes_array_t *payload;
-    /* FEC set's own merkle root (used to maintain linkage between shreds
- from child FEC sets which are dumped from ledgers) */
-    pb_byte_t fec_merkle_root[32];
-} fd_exec_test_shred_entry_t;
-
 typedef struct fd_exec_test_shred_parse_context {
+    /* Raw bytes for each shred. */
+    pb_size_t shreds_count;
+    pb_bytes_array_t **shreds;
     uint64_t root_slot;
     uint32_t shred_version;
     bool has_features;
     fd_exec_test_shred_features_t features;
-    pb_size_t shreds_count;
-    struct fd_exec_test_shred_entry *shreds;
 } fd_exec_test_shred_parse_context_t;
 
 typedef struct fd_exec_test_fec_set_parse_result {
@@ -93,33 +86,28 @@ extern "C" {
 
 
 
-
 #define fd_exec_test_shred_parse_effects_t_block_parse_result_ENUMTYPE fd_exec_test_block_parse_result_t
 
 
 
 /* Initializer values for message structs */
 #define FD_EXEC_TEST_SHRED_FEATURES_INIT_DEFAULT {0}
-#define FD_EXEC_TEST_SHRED_ENTRY_INIT_DEFAULT    {NULL, {0}}
-#define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_DEFAULT {0, 0, false, FD_EXEC_TEST_SHRED_FEATURES_INIT_DEFAULT, 0, NULL}
+#define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_DEFAULT {0, NULL, 0, 0, false, FD_EXEC_TEST_SHRED_FEATURES_INIT_DEFAULT}
 #define FD_EXEC_TEST_FEC_SET_PARSE_RESULT_INIT_DEFAULT {0, {0}, {0}, NULL, 0, 0, 0, 0, 0, 0}
 #define FD_EXEC_TEST_SHRED_PARSE_EFFECTS_INIT_DEFAULT {_FD_EXEC_TEST_BLOCK_PARSE_RESULT_MIN, 0, NULL, 0, NULL}
 #define FD_EXEC_TEST_SHRED_PARSE_FIXTURE_INIT_DEFAULT {false, FD_EXEC_TEST_FIXTURE_METADATA_INIT_DEFAULT, false, FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_DEFAULT, false, FD_EXEC_TEST_SHRED_PARSE_EFFECTS_INIT_DEFAULT}
 #define FD_EXEC_TEST_SHRED_FEATURES_INIT_ZERO    {0}
-#define FD_EXEC_TEST_SHRED_ENTRY_INIT_ZERO       {NULL, {0}}
-#define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_ZERO {0, 0, false, FD_EXEC_TEST_SHRED_FEATURES_INIT_ZERO, 0, NULL}
+#define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_ZERO {0, NULL, 0, 0, false, FD_EXEC_TEST_SHRED_FEATURES_INIT_ZERO}
 #define FD_EXEC_TEST_FEC_SET_PARSE_RESULT_INIT_ZERO {0, {0}, {0}, NULL, 0, 0, 0, 0, 0, 0}
 #define FD_EXEC_TEST_SHRED_PARSE_EFFECTS_INIT_ZERO {_FD_EXEC_TEST_BLOCK_PARSE_RESULT_MIN, 0, NULL, 0, NULL}
 #define FD_EXEC_TEST_SHRED_PARSE_FIXTURE_INIT_ZERO {false, FD_EXEC_TEST_FIXTURE_METADATA_INIT_ZERO, false, FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_ZERO, false, FD_EXEC_TEST_SHRED_PARSE_EFFECTS_INIT_ZERO}
 
 /* Field tags (for use in manual encoding/decoding) */
 #define FD_EXEC_TEST_SHRED_FEATURES_DISCARD_UNEXPECTED_DATA_COMPLETE_SHREDS_TAG 1
-#define FD_EXEC_TEST_SHRED_ENTRY_PAYLOAD_TAG     1
-#define FD_EXEC_TEST_SHRED_ENTRY_FEC_MERKLE_ROOT_TAG 2
+#define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_SHREDS_TAG 1
 #define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_ROOT_SLOT_TAG 2
 #define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_SHRED_VERSION_TAG 3
 #define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_FEATURES_TAG 4
-#define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_SHREDS_TAG 5
 #define FD_EXEC_TEST_FEC_SET_PARSE_RESULT_COMPLETED_TAG 1
 #define FD_EXEC_TEST_FEC_SET_PARSE_RESULT_MERKLE_ROOT_TAG 2
 #define FD_EXEC_TEST_FEC_SET_PARSE_RESULT_CHAINED_MERKLE_ROOT_TAG 3
@@ -143,21 +131,14 @@ X(a, STATIC,   SINGULAR, BOOL,     discard_unexpected_data_complete_shreds,   1)
 #define FD_EXEC_TEST_SHRED_FEATURES_CALLBACK NULL
 #define FD_EXEC_TEST_SHRED_FEATURES_DEFAULT NULL
 
-#define FD_EXEC_TEST_SHRED_ENTRY_FIELDLIST(X, a) \
-X(a, POINTER,  SINGULAR, BYTES,    payload,           1) \
-X(a, STATIC,   SINGULAR, FIXED_LENGTH_BYTES, fec_merkle_root,   2)
-#define FD_EXEC_TEST_SHRED_ENTRY_CALLBACK NULL
-#define FD_EXEC_TEST_SHRED_ENTRY_DEFAULT NULL
-
 #define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_FIELDLIST(X, a) \
+X(a, POINTER,  REPEATED, BYTES,    shreds,            1) \
 X(a, STATIC,   SINGULAR, UINT64,   root_slot,         2) \
 X(a, STATIC,   SINGULAR, UINT32,   shred_version,     3) \
-X(a, STATIC,   OPTIONAL, MESSAGE,  features,          4) \
-X(a, POINTER,  REPEATED, MESSAGE,  shreds,            5)
+X(a, STATIC,   OPTIONAL, MESSAGE,  features,          4)
 #define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_CALLBACK NULL
 #define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_DEFAULT NULL
 #define fd_exec_test_shred_parse_context_t_features_MSGTYPE fd_exec_test_shred_features_t
-#define fd_exec_test_shred_parse_context_t_shreds_MSGTYPE fd_exec_test_shred_entry_t
 
 #define FD_EXEC_TEST_FEC_SET_PARSE_RESULT_FIELDLIST(X, a) \
 X(a, STATIC,   SINGULAR, BOOL,     completed,         1) \
@@ -192,7 +173,6 @@ X(a, STATIC,   OPTIONAL, MESSAGE,  output,            3)
 #define fd_exec_test_shred_parse_fixture_t_output_MSGTYPE fd_exec_test_shred_parse_effects_t
 
 extern const pb_msgdesc_t fd_exec_test_shred_features_t_msg;
-extern const pb_msgdesc_t fd_exec_test_shred_entry_t_msg;
 extern const pb_msgdesc_t fd_exec_test_shred_parse_context_t_msg;
 extern const pb_msgdesc_t fd_exec_test_fec_set_parse_result_t_msg;
 extern const pb_msgdesc_t fd_exec_test_shred_parse_effects_t_msg;
@@ -200,14 +180,12 @@ extern const pb_msgdesc_t fd_exec_test_shred_parse_fixture_t_msg;
 
 /* Defines for backwards compatibility with code written before nanopb-0.4.0 */
 #define FD_EXEC_TEST_SHRED_FEATURES_FIELDS &fd_exec_test_shred_features_t_msg
-#define FD_EXEC_TEST_SHRED_ENTRY_FIELDS &fd_exec_test_shred_entry_t_msg
 #define FD_EXEC_TEST_SHRED_PARSE_CONTEXT_FIELDS &fd_exec_test_shred_parse_context_t_msg
 #define FD_EXEC_TEST_FEC_SET_PARSE_RESULT_FIELDS &fd_exec_test_fec_set_parse_result_t_msg
 #define FD_EXEC_TEST_SHRED_PARSE_EFFECTS_FIELDS &fd_exec_test_shred_parse_effects_t_msg
 #define FD_EXEC_TEST_SHRED_PARSE_FIXTURE_FIELDS &fd_exec_test_shred_parse_fixture_t_msg
 
 /* Maximum encoded size of messages (where known) */
-/* fd_exec_test_ShredEntry_size depends on runtime parameters */
 /* fd_exec_test_ShredParseContext_size depends on runtime parameters */
 /* fd_exec_test_FECSetParseResult_size depends on runtime parameters */
 /* fd_exec_test_ShredParseEffects_size depends on runtime parameters */
@@ -218,7 +196,6 @@ extern const pb_msgdesc_t fd_exec_test_shred_parse_fixture_t_msg;
 /* Mapping from canonical names (mangle_names or overridden package name) */
 #define org_solana_sealevel_v1_BlockParseResult fd_exec_test_BlockParseResult
 #define org_solana_sealevel_v1_ShredFeatures fd_exec_test_ShredFeatures
-#define org_solana_sealevel_v1_ShredEntry fd_exec_test_ShredEntry
 #define org_solana_sealevel_v1_ShredParseContext fd_exec_test_ShredParseContext
 #define org_solana_sealevel_v1_FECSetParseResult fd_exec_test_FECSetParseResult
 #define org_solana_sealevel_v1_ShredParseEffects fd_exec_test_ShredParseEffects
@@ -227,13 +204,11 @@ extern const pb_msgdesc_t fd_exec_test_shred_parse_fixture_t_msg;
 #define _ORG_SOLANA_SEALEVEL_V1_BLOCK_PARSE_RESULT_MAX _FD_EXEC_TEST_BLOCK_PARSE_RESULT_MAX
 #define _ORG_SOLANA_SEALEVEL_V1_BLOCK_PARSE_RESULT_ARRAYSIZE _FD_EXEC_TEST_BLOCK_PARSE_RESULT_ARRAYSIZE
 #define ORG_SOLANA_SEALEVEL_V1_SHRED_FEATURES_INIT_DEFAULT FD_EXEC_TEST_SHRED_FEATURES_INIT_DEFAULT
-#define ORG_SOLANA_SEALEVEL_V1_SHRED_ENTRY_INIT_DEFAULT FD_EXEC_TEST_SHRED_ENTRY_INIT_DEFAULT
 #define ORG_SOLANA_SEALEVEL_V1_SHRED_PARSE_CONTEXT_INIT_DEFAULT FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_DEFAULT
 #define ORG_SOLANA_SEALEVEL_V1_FEC_SET_PARSE_RESULT_INIT_DEFAULT FD_EXEC_TEST_FEC_SET_PARSE_RESULT_INIT_DEFAULT
 #define ORG_SOLANA_SEALEVEL_V1_SHRED_PARSE_EFFECTS_INIT_DEFAULT FD_EXEC_TEST_SHRED_PARSE_EFFECTS_INIT_DEFAULT
 #define ORG_SOLANA_SEALEVEL_V1_SHRED_PARSE_FIXTURE_INIT_DEFAULT FD_EXEC_TEST_SHRED_PARSE_FIXTURE_INIT_DEFAULT
 #define ORG_SOLANA_SEALEVEL_V1_SHRED_FEATURES_INIT_ZERO FD_EXEC_TEST_SHRED_FEATURES_INIT_ZERO
-#define ORG_SOLANA_SEALEVEL_V1_SHRED_ENTRY_INIT_ZERO FD_EXEC_TEST_SHRED_ENTRY_INIT_ZERO
 #define ORG_SOLANA_SEALEVEL_V1_SHRED_PARSE_CONTEXT_INIT_ZERO FD_EXEC_TEST_SHRED_PARSE_CONTEXT_INIT_ZERO
 #define ORG_SOLANA_SEALEVEL_V1_FEC_SET_PARSE_RESULT_INIT_ZERO FD_EXEC_TEST_FEC_SET_PARSE_RESULT_INIT_ZERO
 #define ORG_SOLANA_SEALEVEL_V1_SHRED_PARSE_EFFECTS_INIT_ZERO FD_EXEC_TEST_SHRED_PARSE_EFFECTS_INIT_ZERO
