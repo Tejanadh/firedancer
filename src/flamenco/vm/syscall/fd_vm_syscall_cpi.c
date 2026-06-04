@@ -231,27 +231,6 @@ fd_vm_prepare_instruction( fd_instr_info_t *        callee_instr,
    the limits, they will have to take a look. */
 FD_STATIC_ASSERT( FD_CPI_MAX_ACCOUNT_INFOS==MAX_TX_ACCOUNT_LOCKS, cpi_max_account_info );
 
-/* https://github.com/anza-xyz/agave/blob/v3.1.2/program-runtime/src/cpi.rs#L168-L180 */
-static inline ulong
-get_cpi_max_account_infos( fd_bank_t * bank ) {
-  if( FD_LIKELY( FD_FEATURE_ACTIVE_BANK( bank, increase_cpi_account_info_limit ) ) ) {
-    return FD_CPI_MAX_ACCOUNT_INFOS_SIMD_0339;
-  } else if( FD_LIKELY( FD_FEATURE_ACTIVE_BANK( bank, increase_tx_account_lock_limit ) ) ) {
-    return FD_CPI_MAX_ACCOUNT_INFOS;
-  } else {
-    return 64UL;
-  }
-}
-
-/* https://github.com/anza-xyz/agave/blob/v3.1.2/program-runtime/src/execution_budget.rs#L25-L31 */
-static inline ulong
-get_cpi_invoke_unit_cost( fd_bank_t * bank ) {
-  return fd_ulong_if(
-    FD_FEATURE_ACTIVE_BANK( bank, increase_cpi_account_info_limit ),
-    FD_VM_INVOKE_UNITS_SIMD_0339,
-    FD_VM_INVOKE_UNITS );
-}
-
 /* fd_vm_syscall_cpi_check_instruction contains common instruction acct
    count and data sz checks.  Also consumes compute units proportional
    to instruction data size. */
