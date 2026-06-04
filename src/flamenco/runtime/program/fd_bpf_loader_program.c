@@ -414,7 +414,6 @@ fd_bpf_execute( fd_exec_instr_ctx_t *      instr_ctx,
   int                     direct_mapping                           = FD_FEATURE_ACTIVE_BANK( instr_ctx->bank, account_data_direct_mapping );
   int                     syscall_parameter_address_restrictions   = FD_FEATURE_ACTIVE_BANK( instr_ctx->bank, syscall_parameter_address_restrictions );
   int                     virtual_address_space_adjustments        = FD_FEATURE_ACTIVE_BANK( instr_ctx->bank, virtual_address_space_adjustments );
-  int                     provide_instruction_data_offset_in_vm_r2 = FD_FEATURE_ACTIVE_BANK( instr_ctx->bank, provide_instruction_data_offset_in_vm_r2 );
   int                     direct_account_pointers_in_program_input = FD_FEATURE_ACTIVE_BANK( instr_ctx->bank, direct_account_pointers_in_program_input );
 
   ulong instruction_data_offset = 0UL;
@@ -451,9 +450,6 @@ fd_bpf_execute( fd_exec_instr_ctx_t *      instr_ctx,
                            instr_ctx->bank->f.slot>=instr_ctx->runtime->log.dump_proto_ctx->dump_proto_start_slot &&
                            instr_ctx->runtime->log.dump_proto_ctx->dump_syscall_to_pb;
 
-  /* https://github.com/anza-xyz/agave/blob/v3.1.1/programs/bpf_loader/src/lib.rs#L1525-L1528 */
-  ulong r2_initial_value = provide_instruction_data_offset_in_vm_r2 ? instruction_data_offset : 0UL;
-
   /* TODO: (topointon): correctly set check_size in vm setup */
   fd_wksp_t * progcache_wksp = instr_ctx->runtime->progcache->join->data_base;
   void const * rodata = fd_progcache_rec_rodata( cache_entry, progcache_wksp );
@@ -482,7 +478,7 @@ fd_bpf_execute( fd_exec_instr_ctx_t *      instr_ctx,
     /* syscall_parameter_address_restrictions */ syscall_parameter_address_restrictions,
     /* virtual_address_space_adjustments      */ virtual_address_space_adjustments,
     /* dump_syscall_to_pb                     */ dump_syscall_to_pb,
-    /* r2_initial_value                       */ r2_initial_value );
+    /* r2_initial_value                       */ instruction_data_offset );
   if( FD_UNLIKELY( !vm ) ) {
     /* We throw an error here because it could be the case that the given heap_size > HEAP_MAX.
        In this case, Agave fails the transaction but does not error out.
