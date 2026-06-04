@@ -76,6 +76,16 @@ fd_feature_restore( fd_bank_t *               bank,
   fd_epoch_schedule_t const * epoch_schedule = &bank->f.epoch_schedule;
   ulong                       slot           = bank->f.slot;
 
+  /* Cleaned-up features are permanently active in firedancer (their feature
+     gate has been removed upstream), so do not restore them from the on-chain
+     feature account, which may be absent or inactive in older snapshots.
+     Keep them active from slot 0, matching Agave's treatment of cleaned-up
+     features as always-on. */
+  if( FD_UNLIKELY( id->cleaned_up ) ) {
+    fd_features_set( features, id, 0UL );
+    return;
+  }
+
   fd_features_set( features, id, FD_FEATURE_DISABLED );
 
   /* Skip reverted features */
