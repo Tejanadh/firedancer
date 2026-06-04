@@ -7,6 +7,7 @@
 /* SIMD-0194: deprecate_rent_exemption_threshold
    https://github.com/anza-xyz/agave/blob/v3.1.4/runtime/src/bank.rs#L5322-L5329 */
 #define FD_SIMD_0194_NEW_RENT_EXEMPTION_THRESHOLD (1.0)
+#define FD_SIMD_0194_NEW_RENT_BURN_PERCENT        ((uchar)50)
 
 FD_PROTOTYPES_BEGIN
 
