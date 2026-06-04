@@ -241,6 +241,9 @@ fd_solfuzz_pb_shred_run( fd_solfuzz_runner_t * runner,
       continue;
     }
 
+    /* Parse-level accept, matching Agave; the resolver verdict below is not folded in. */
+    effects->shred_results[ i ] = true;
+
     /* Step 2: fd_fec_resolver_add_shred() */
     fd_fec_set_t const * out_fec_set = NULL;
     fd_shred_t const *   out_shred   = NULL;
@@ -257,10 +260,6 @@ fd_solfuzz_pb_shred_run( fd_solfuzz_runner_t * runner,
       NULL
     );
     (void)out_shred;
-    effects->shred_results[ i ] = ( rc==FD_FEC_RESOLVER_SHRED_OKAY      ||
-                                    rc==FD_FEC_RESOLVER_SHRED_COMPLETES ||
-                                    rc==FD_FEC_RESOLVER_SHRED_DUPLICATE ||
-                                    rc==FD_FEC_RESOLVER_SHRED_EQUIVOC   );
 
     /* We only want to replay the FEC set once it's complete. */
     if( rc!=FD_FEC_RESOLVER_SHRED_COMPLETES ) continue;
