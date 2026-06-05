@@ -8,10 +8,10 @@
 #endif
 
 /* FEATURE_ID_CNT is the number of features in ids */
-#define FD_FEATURE_ID_CNT (276UL)
+#define FD_FEATURE_ID_CNT (280UL)
 
 /* Feature set ID calculated from all feature names */
-#define FD_FEATURE_SET_ID (41254028U)
+#define FD_FEATURE_SET_ID (1382005323U)
 
 union fd_features {
   ulong f[ FD_FEATURE_ID_CNT ];
@@ -292,5 +292,9 @@ union fd_features {
     /* 0xd388d8dbc65e2dcb */ ulong commission_rate_in_basis_points;
     /* 0xbe56a012b91e1808 */ ulong loader_v3_minimum_extend_program_size;
     /* 0x902a0ec624adfb04 */ ulong define_ltds_fee_only_semantics;
+    /* 0xb77e2cf32f988c0a */ ulong reduce_slot_time_to_350ms;
+    /* 0x7ff6c3bc32988c0a */ ulong reduce_slot_time_to_300ms;
+    /* 0x4476d37338988c0a */ ulong reduce_slot_time_to_250ms;
+    /* 0xc1feb7e044988c0a */ ulong reduce_slot_time_to_200ms;
   };
 };

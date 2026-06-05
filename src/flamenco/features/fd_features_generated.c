@@ -1558,7 +1558,8 @@ fd_feature_id_t const ids[] = {
     .id                        = {"\x56\x29\xfd\x5b\x06\x1d\x78\x49\xfc\x80\x45\xef\xbe\x42\x3f\xbc\x45\x8b\x26\xf1\x43\x04\xd8\x27\x0e\xfb\xba\x13\x22\x82\x30\xc6"},
                                  /* 6oMCUgfY6BzZ6jwB681J6ju5Bh6CjVXbd7NeWYqiXBSu */
     .name                      = "raise_block_limits_to_60m",
-    .cleaned_up                = 0 },
+    .cleaned_up                = 1,
+    .hardcode_for_fuzzing      = 1 },
 
   { .index                     = offsetof(fd_features_t, raise_block_limits_to_100m)>>3,
     .id                        = {"\x05\xa2\xfa\x02\xbf\x06\x9b\xb5\xcf\xeb\xc7\x5c\x1d\xc9\x2a\x8b\x6c\x88\x83\x7e\xad\x76\x0e\x05\x45\xf5\xa8\x63\x63\x9c\xe7\xad"},
@@ -1889,6 +1890,30 @@ fd_feature_id_t const ids[] = {
     .name                      = "define_ltds_fee_only_semantics",
     .cleaned_up                = 0 },
 
+  { .index                     = offsetof(fd_features_t, reduce_slot_time_to_350ms)>>3,
+    .id                        = {"\x0a\x8c\x98\x2f\xf3\x2c\x7e\xb7\x85\x27\x74\xbc\x79\x61\x55\xa9\x65\xd2\x80\x7d\x8a\x63\xa6\xa6\x6c\x82\x8b\x17\xbe\xc6\x86\x24"},
+                                 /* iBRL2iJvhLssJveF1utbmmQGmjonmNYZALcJFEHTbUF */
+    .name                      = "reduce_slot_time_to_350ms",
+    .cleaned_up                = 0 },
+
+  { .index                     = offsetof(fd_features_t, reduce_slot_time_to_300ms)>>3,
+    .id                        = {"\x0a\x8c\x98\x32\xbc\xc3\xf6\x7f\x18\xed\xb5\x23\x2b\xab\x1d\xe5\x35\xc0\xec\xab\xf9\x3c\xb9\xe3\xb8\x94\xd1\xdf\x71\x67\xcb\xd9"},
+                                 /* iBRLA3zvd6x9445cK1vS7xt8n6Y7DS3otfRcDdW8JRW */
+    .name                      = "reduce_slot_time_to_300ms",
+    .cleaned_up                = 0 },
+
+  { .index                     = offsetof(fd_features_t, reduce_slot_time_to_250ms)>>3,
+    .id                        = {"\x0a\x8c\x98\x38\x73\xd3\x76\x44\x67\xce\x8f\x04\xf0\x35\xc6\x1e\x83\xcb\xad\x56\xc7\x9c\xd7\x26\x32\x83\xe5\x96\x29\xe2\x2b\x15"},
+                                 /* iBRLR6nG3fDi8YD4mpPTUVTgo5NaiYfZgrzokCfADP2 */
+    .name                      = "reduce_slot_time_to_250ms",
+    .cleaned_up                = 0 },
+
+  { .index                     = offsetof(fd_features_t, reduce_slot_time_to_200ms)>>3,
+    .id                        = {"\x0a\x8c\x98\x44\xe0\xb7\xfe\xc1\x3c\xca\x3f\x19\x6b\x39\x94\xe9\xf0\xca\xe3\x56\x78\x81\x05\x8c\xba\xf6\x23\x50\x76\x09\xdc\x41"},
+                                 /* iBRLypKvvj9VEvwoTeRpbLhbW55NFR4T3GE9BUR8A16 */
+    .name                      = "reduce_slot_time_to_200ms",
+    .cleaned_up                = 0 },
+
   { .index = ULONG_MAX }
 };
 
@@ -1901,7 +1926,7 @@ typedef struct fd_feature_id_lookup_entry fd_feature_id_lookup_entry_t;
 #define MAP_PERFECT_NAME      fd_feature_id_lookup
 #define MAP_PERFECT_LG_TBL_SZ 12
 #define MAP_PERFECT_T         fd_feature_id_lookup_entry_t
-#define MAP_PERFECT_HASH_C    13394U
+#define MAP_PERFECT_HASH_C    29997U
 #define MAP_PERFECT_KEY_T     ulong
 #define MAP_PERFECT_ZERO_KEY  0UL
 
@@ -2181,6 +2206,10 @@ typedef struct fd_feature_id_lookup_entry fd_feature_id_lookup_entry_t;
 #define MAP_PERFECT_273 0xd388d8dbc65e2dcbUL, .val = &ids[273]
 #define MAP_PERFECT_274 0xbe56a012b91e1808UL, .val = &ids[274]
 #define MAP_PERFECT_275 0x902a0ec624adfb04UL, .val = &ids[275]
+#define MAP_PERFECT_276 0xb77e2cf32f988c0aUL, .val = &ids[276]
+#define MAP_PERFECT_277 0x7ff6c3bc32988c0aUL, .val = &ids[277]
+#define MAP_PERFECT_278 0x4476d37338988c0aUL, .val = &ids[278]
+#define MAP_PERFECT_279 0xc1feb7e044988c0aUL, .val = &ids[279]
 
 #include "../../util/tmpl/fd_map_perfect.c"
 
@@ -2467,4 +2496,8 @@ FD_STATIC_ASSERT( offsetof( fd_features_t, disable_sbpf_v0_v1_v2_deployment     
 FD_STATIC_ASSERT( offsetof( fd_features_t, commission_rate_in_basis_points                         )>>3==273UL, layout );
 FD_STATIC_ASSERT( offsetof( fd_features_t, loader_v3_minimum_extend_program_size                   )>>3==274UL, layout );
 FD_STATIC_ASSERT( offsetof( fd_features_t, define_ltds_fee_only_semantics                          )>>3==275UL, layout );
+FD_STATIC_ASSERT( offsetof( fd_features_t, reduce_slot_time_to_350ms                               )>>3==276UL, layout );
+FD_STATIC_ASSERT( offsetof( fd_features_t, reduce_slot_time_to_300ms                               )>>3==277UL, layout );
+FD_STATIC_ASSERT( offsetof( fd_features_t, reduce_slot_time_to_250ms                               )>>3==278UL, layout );
+FD_STATIC_ASSERT( offsetof( fd_features_t, reduce_slot_time_to_200ms                               )>>3==279UL, layout );
 FD_STATIC_ASSERT( sizeof( fd_features_t )>>3==FD_FEATURE_ID_CNT, layout );

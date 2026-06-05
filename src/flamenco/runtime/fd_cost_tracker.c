@@ -118,19 +118,11 @@ void
 fd_cost_tracker_init( fd_cost_tracker_t *   cost_tracker,
                       fd_features_t const * features,
                       ulong                 slot ) {
-  if( FD_FEATURE_ACTIVE( slot, features, raise_block_limits_to_100m ) ) {
-    cost_tracker->block_cost_limit   = FD_MAX_BLOCK_UNITS_SIMD_0286;
-    cost_tracker->vote_cost_limit    = FD_MAX_VOTE_UNITS;
-    cost_tracker->account_cost_limit = FD_MAX_WRITABLE_ACCOUNT_UNITS;
-  } else if( FD_FEATURE_ACTIVE( slot, features, raise_block_limits_to_60m ) ) {
-    cost_tracker->block_cost_limit   = FD_MAX_BLOCK_UNITS_SIMD_0256;
-    cost_tracker->vote_cost_limit    = FD_MAX_VOTE_UNITS;
-    cost_tracker->account_cost_limit = FD_MAX_WRITABLE_ACCOUNT_UNITS;
-  } else {
-    cost_tracker->block_cost_limit   = FD_MAX_BLOCK_UNITS_SIMD_0207;
-    cost_tracker->vote_cost_limit    = FD_MAX_VOTE_UNITS;
-    cost_tracker->account_cost_limit = FD_MAX_WRITABLE_ACCOUNT_UNITS;
-  }
+  cost_tracker->block_cost_limit   = FD_FEATURE_ACTIVE( slot, features, raise_block_limits_to_100m )
+                                       ? FD_MAX_BLOCK_UNITS_SIMD_0286
+                                       : FD_MAX_BLOCK_UNITS_SIMD_0256;
+  cost_tracker->vote_cost_limit    = FD_MAX_VOTE_UNITS;
+  cost_tracker->account_cost_limit = FD_MAX_WRITABLE_ACCOUNT_UNITS;
 
   if( FD_UNLIKELY( cost_tracker->larger_max_cost_per_block ) ) cost_tracker->block_cost_limit = LARGER_MAX_COST_PER_BLOCK;
 
