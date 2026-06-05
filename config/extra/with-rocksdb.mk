@@ -15,11 +15,9 @@ ifneq (,$(shell nm -A $(OPT)/lib/librocksdb.a 2>/dev/null | $(GREP) -F io_uring_
 ROCKSDB_LIBS+=-luring
 endif
 else
-$(warning "zstd not installed, skipping rocksdb")
+$(warning zstd not installed, skipping rocksdb)
 endif
 else
-$(warning "snappy not installed, skipping rocksdb")
+$(warning snappy not installed, skipping rocksdb)
 endif
-else
-$(warning "rocksdb not installed, skipping")
 endif

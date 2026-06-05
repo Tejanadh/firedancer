@@ -1,5 +1,4 @@
 include src/app/fdctl/with-version.mk
-$(info Using FRANKENDANCER_VERSION=$(FIREDANCER_VERSION_CSTR) ($(FIREDANCER_CI_COMMIT)))
 $(shell echo "#define FDCTL_MAJOR_VERSION $(FIREDANCER_VERSION_MAJOR)"                          >  src/app/fdctl/version2.h)
 $(shell echo "#define FDCTL_MINOR_VERSION $(FIREDANCER_VERSION_MINOR)"                          >> src/app/fdctl/version2.h)
 $(shell echo "#define FDCTL_PATCH_VERSION $(FIREDANCER_VERSION_PATCH)"                          >> src/app/fdctl/version2.h)
